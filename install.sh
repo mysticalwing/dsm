@@ -12,7 +12,9 @@ set -eu
 
 REPO="mysticalwing/dsm"
 BRANCH="${DSM_BRANCH:-main}"
-RAW_URL="${DSM_RAW_URL:-https://raw.githubusercontent.com/$REPO/$BRANCH}"
+# `refs/heads/<branch>` rather than a bare branch name: GitHub's raw CDN can
+# keep serving a cached 404 for "<repo>/<branch>/<file>" after a repo goes public.
+RAW_URL="${DSM_RAW_URL:-https://raw.githubusercontent.com/$REPO/refs/heads/$BRANCH}"
 
 usage() {
   cat <<'EOF'
@@ -121,9 +123,9 @@ dsm: download failed.
 If the repository is private, the public one-liner cannot work. Options:
   1. Install with an authenticated request (repo must be readable by the token):
        GITHUB_TOKEN=ghp_xxx \
-         DSM_RAW_URL="https://raw.githubusercontent.com/$REPO/$BRANCH" \
+         DSM_RAW_URL="https://raw.githubusercontent.com/$REPO/refs/heads/$BRANCH" \
          sh -c "$(curl -fsSL -H "Authorization: token \$GITHUB_TOKEN" \
-                   https://raw.githubusercontent.com/$REPO/$BRANCH/install.sh)"
+                   https://raw.githubusercontent.com/$REPO/refs/heads/$BRANCH/install.sh)"
      (an unauthenticated curl to a private repo 404s, so the one-liner must be
       fetched with the token too)
 
