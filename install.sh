@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dsm installer
 #
-#   curl -fsSL https://raw.githubusercontent.com/mysticalwing/dsm/main/install.sh | sh
+#   curl -fsSL https://cdn.jsdelivr.net/gh/mysticalwing/dsm@main/install.sh | sh
 #   ./install.sh                  # from a clone: links the local dsm.py
 #   ./install.sh --uninstall
 #
@@ -12,15 +12,16 @@ set -eu
 
 REPO="mysticalwing/dsm"
 BRANCH="${DSM_BRANCH:-main}"
-# `refs/heads/<branch>` rather than a bare branch name: GitHub's raw CDN can
-# keep serving a cached 404 for "<repo>/<branch>/<file>" after a repo goes public.
-RAW_URL="${DSM_RAW_URL:-https://raw.githubusercontent.com/$REPO/refs/heads/$BRANCH}"
+# Raw GitHub can serve a stale cached copy of a path (notably right after a repo
+# goes public). jsDelivr mirrors the same repo and is not affected. Override with
+# DSM_RAW_URL to use raw.githubusercontent.com or a self-hosted copy.
+RAW_URL="${DSM_RAW_URL:-https://cdn.jsdelivr.net/gh/$REPO@$BRANCH}"
 
 usage() {
   cat <<'EOF'
 dsm installer
 
-  curl -fsSL https://raw.githubusercontent.com/mysticalwing/dsm/main/install.sh | sh
+  curl -fsSL https://cdn.jsdelivr.net/gh/mysticalwing/dsm@main/install.sh | sh
   ./install.sh                  # from a clone: links the local dsm.py
   ./install.sh --uninstall
 
@@ -125,7 +126,7 @@ If the repository is private, the public one-liner cannot work. Options:
        GITHUB_TOKEN=ghp_xxx \
          DSM_RAW_URL="https://raw.githubusercontent.com/$REPO/refs/heads/$BRANCH" \
          sh -c "$(curl -fsSL -H "Authorization: token \$GITHUB_TOKEN" \
-                   https://raw.githubusercontent.com/$REPO/refs/heads/$BRANCH/install.sh)"
+                   "https://raw.githubusercontent.com/$REPO/refs/heads/$BRANCH/install.sh")"
      (an unauthenticated curl to a private repo 404s, so the one-liner must be
       fetched with the token too)
 

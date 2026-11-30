@@ -24,7 +24,7 @@ you a one-liner switch, a latency benchmark, and a timestamped backup every time
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mysticalwing/dsm/main/install.sh | sh
+curl -fsSL https://cdn.jsdelivr.net/gh/mysticalwing/dsm@main/install.sh | sh
 ```
 
 That downloads `dsm.py` and puts it on your `PATH` (`~/.local/bin`, or
