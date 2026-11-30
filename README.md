@@ -1,8 +1,7 @@
 # dsm — Debian Source Manager
 
 A [`nrm`](https://github.com/Pana/nrm)-style mirror switcher for Debian `apt`,
-written in Python 3 with zero dependencies. Also ships as a **pi** extension
-(tool + slash command) and a pi skill.
+written in Python 3 with zero dependencies. One file, no install ceremony.
 
 ```console
 $ dsm list
@@ -106,19 +105,6 @@ one (and backs up the current file first, so restore is itself reversible).
 
 ```bash
 ./test.sh        # runs tests/test_dsm.py against a temp fake root
-```
-
-## pi integration
-
-| Path | What it is |
-|---|---|
-| `pi/extension/dsm.ts` | Registers a `dsm` tool and an interactive `/dsm` command |
-| `pi/skill/SKILL.md` | Skill so the agent prefers `dsm` over hand-editing |
-
-Copy them into pi's agent directory:
-
-```bash
-./install.sh --pi
 ```
 
 ## License
