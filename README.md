@@ -24,17 +24,31 @@ you a one-liner switch, a latency benchmark, and a timestamped backup every time
 ## Install
 
 ```bash
-curl -O https://raw.githubusercontent.com/mysticalwing/dsm/main/dsm.py
-chmod +x dsm.py
-sudo install -m755 dsm.py /usr/local/bin/dsm
+curl -fsSL https://raw.githubusercontent.com/mysticalwing/dsm/main/install.sh | sh
 ```
 
-Or clone and link:
+That downloads `dsm.py` and puts it on your `PATH` (`~/.local/bin`, or
+`/usr/local/bin` when writable). To choose the location:
+
+```bash
+curl -fsSL .../install.sh | DSM_PREFIX=/usr/local/bin sh
+```
+
+Or grab the single file yourself — it has no dependencies:
+
+```bash
+curl -fsSLo dsm.py https://raw.githubusercontent.com/mysticalwing/dsm/main/dsm.py
+chmod +x dsm.py && sudo install -m755 dsm.py /usr/local/bin/dsm
+```
+
+Or clone:
 
 ```bash
 git clone https://github.com/mysticalwing/dsm.git
-cd dsm && ./install.sh
+cd dsm && ./install.sh          # symlinks the local dsm.py
 ```
+
+Uninstall: `./install.sh --uninstall` (or just `rm $(command -v dsm)`).
 
 Requirements: Python 3.8+, `apt`, `sudo` for writes.
 
