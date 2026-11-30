@@ -24,18 +24,19 @@ you a one-liner switch, a latency benchmark, and a timestamped backup every time
 ## Install
 
 ```bash
-git clone git@github.com:mysticalwing/dsm.git
-cd dsm
-./install.sh              # symlinks bin/dsm onto your PATH
+curl -O https://raw.githubusercontent.com/mysticalwing/dsm/main/dsm.py
+chmod +x dsm.py
+sudo install -m755 dsm.py /usr/local/bin/dsm
 ```
 
-Or manually:
+Or clone and link:
 
 ```bash
-install -Dm755 bin/dsm ~/.local/bin/dsm
+git clone https://github.com/mysticalwing/dsm.git
+cd dsm && ./install.sh
 ```
 
-Requirements: Python 3.8+, `apt` on the target machine, `sudo` for writes.
+Requirements: Python 3.8+, `apt`, `sudo` for writes.
 
 ## Usage
 
@@ -104,8 +105,10 @@ one (and backs up the current file first, so restore is itself reversible).
 ## Testing
 
 ```bash
-./test.sh        # runs tests/test_dsm.py against a temp fake root
+python3 test_dsm.py
 ```
+
+Tests run against a temp fake root, so they never touch the real `/etc`.
 
 ## License
 
